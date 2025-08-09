@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dice roll simulator</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 100%;
+        padding-top: 50px;
+        background-color: #eee;
+      }
+
+      h1 {
+        text-align: center;
+        padding-bottom: 30px;
+      }
+
+      .dice-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 200px;
+        height: 200px;
+        margin: 0 auto;
+        padding: 20px 10px;
+        box-shadow: 0 0 10px #ddd;
+        border-radius: 5px;
+      }
+
+      .dice-main {
+        position: relative;
+        width: 100px;
+        height: 100px;
+        border: 5px solid #333;
+        border-radius: 10px;
+        background-color: #ccc;
+      }
+
+      .dice1,
+      .dice2,
+      .dice3,
+      .dice4,
+      .dice5,
+      .dice6 {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+
+      .dice-main .dice1 div:nth-of-type(1),
+      .dice-main .dice2 div:nth-of-type(1),
+      .dice-main .dice2 div:nth-of-type(2),
+      .dice-main .dice3 div:nth-of-type(1),
+      .dice-main .dice3 div:nth-of-type(2),
+      .dice-main .dice3 div:nth-of-type(3),
+      .dice-main .dice4 div:nth-of-type(1),
+      .dice-main .dice4 div:nth-of-type(2),
+      .dice-main .dice4 div:nth-of-type(3),
+      .dice-main .dice4 div:nth-of-type(4),
+      .dice-main .dice5 div:nth-of-type(1),
+      .dice-main .dice5 div:nth-of-type(2),
+      .dice-main .dice5 div:nth-of-type(3),
+      .dice-main .dice5 div:nth-of-type(4),
+      .dice-main .dice5 div:nth-of-type(5),
+      .dice-main .dice6 div:nth-of-type(1),
+      .dice-main .dice6 div:nth-of-type(2),
+      .dice-main .dice6 div:nth-of-type(3),
+      .dice-main .dice6 div:nth-of-type(4),
+      .dice-main .dice6 div:nth-of-type(5),
+      .dice-main .dice6 div:nth-of-type(6) {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background-color: #333;
+        border-radius: 50%;
+      }
+
+      .dice-main .dice1 div:nth-of-type(1) {
+        top: 35px;
+        left: 35px;
+      }
+
+      .dice-main .dice2 div:nth-of-type(1) {
+        top: 35px;
+        left: 20px;
+      }
+
+      .dice-main .dice2 div:nth-of-type(2) {
+        top: 35px;
+        right: 20px;
+      }
+
+      .dice-main .dice3 div:nth-of-type(1) {
+        top: 15px;
+        left: 15px;
+      }
+
+      .dice-main .dice3 div:nth-of-type(2) {
+        top: 35px;
+        left: 35px;
+      }
+
+      .dice-main .dice3 div:nth-of-type(3) {
+        bottom: 15px;
+        right: 15px;
+      }
+
+      .dice-main .dice4 div:nth-of-type(1) {
+        top: 15px;
+        left: 15px;
+      }
+
+      .dice-main .dice4 div:nth-of-type(2) {
+        top: 15px;
+        right: 15px;
+      }
+
+      .dice-main .dice4 div:nth-of-type(3) {
+        bottom: 15px;
+        left: 15px;
+      }
+
+      .dice-main .dice4 div:nth-of-type(4) {
+        bottom: 15px;
+        right: 15px;
+      }
+
+      .dice-main .dice5 div:nth-of-type(1) {
+        top: 15px;
+        left: 15px;
+      }
+
+      .dice-main .dice5 div:nth-of-type(2) {
+        top: 15px;
+        right: 15px;
+      }
+
+      .dice-main .dice5 div:nth-of-type(3) {
+        top: 35px;
+        left: 35px;
+      }
+
+      .dice-main .dice5 div:nth-of-type(4) {
+        bottom: 15px;
+        left: 15px;
+      }
+
+      .dice-main .dice5 div:nth-of-type(5) {
+        bottom: 15px;
+        right: 15px;
+      }
+
+      .dice-main .dice6 div:nth-of-type(1) {
+        top: 15px;
+        left: 15px;
+      }
+
+      .dice-main .dice6 div:nth-of-type(2) {
+        top: 15px;
+        right: 15px;
+      }
+
+      .dice-main .dice6 div:nth-of-type(3) {
+        top: 35px;
+        left: 15px;
+      }
+
+      .dice-main .dice6 div:nth-of-type(4) {
+        top: 35px;
+        right: 15px;
+      }
+
+      .dice-main .dice6 div:nth-of-type(5) {
+        bottom: 15px;
+        left: 15px;
+      }
+
+      .dice-main .dice6 div:nth-of-type(6) {
+        bottom: 15px;
+        right: 15px;
+      }
+
+      button {
+        cursor: pointer;
+        display: block;
+        margin: 30px auto 15px;
+        padding: 10px 25px;
+        border: 2px solid transparent;
+        font-size: 1rem;
+        font-weight: bold;
+        border-radius: 3px;
+        background-color: #333;
+        color: #eee;
+      }
+
+      button:hover {
+        background-color: #00ffb3;
+        color: #111;
+        border: 2px solid #333;
+        transition-duration: 0.6s;
+      }
+
+      .history {
+        display: block;
+        width: 500px;
+        height: auto;
+        margin: 0 auto;
+        background-color: #eee;
+        padding: 5px;
+        border-radius: 5px;
+        box-shadow: 1px 0 5px #aaa;
+      }
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      .result-history {
+        width: 100%;
+        height: 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        box-shadow: 0 0 3px #ddd;
+        margin-top: 5px;
+      }
+
+      .describe {
+        font-size: 1.2rem;
+      }
+
+      .dice-history {
+        position: relative;
+        width: 30px;
+        height: 30px;
+        border: 2px solid #333;
+        border-radius: 5px;
+      }
+
+      .dice-history .dice1 div:nth-of-type(1),
+      .dice-history .dice2 div:nth-of-type(1),
+      .dice-history .dice2 div:nth-of-type(2),
+      .dice-history .dice3 div:nth-of-type(1),
+      .dice-history .dice3 div:nth-of-type(2),
+      .dice-history .dice3 div:nth-of-type(3),
+      .dice-history .dice4 div:nth-of-type(1),
+      .dice-history .dice4 div:nth-of-type(2),
+      .dice-history .dice4 div:nth-of-type(3),
+      .dice-history .dice4 div:nth-of-type(4),
+      .dice-history .dice5 div:nth-of-type(1),
+      .dice-history .dice5 div:nth-of-type(2),
+      .dice-history .dice5 div:nth-of-type(3),
+      .dice-history .dice5 div:nth-of-type(4),
+      .dice-history .dice5 div:nth-of-type(5),
+      .dice-history .dice6 div:nth-of-type(1),
+      .dice-history .dice6 div:nth-of-type(2),
+      .dice-history .dice6 div:nth-of-type(3),
+      .dice-history .dice6 div:nth-of-type(4),
+      .dice-history .dice6 div:nth-of-type(5),
+      .dice-history .dice6 div:nth-of-type(6) {
+        position: absolute;
+        width: 7.5px;
+        height: 7.5px;
+        background-color: #333;
+        border-radius: 50%;
+      }
+
+      .dice-history .dice1 div:nth-of-type(1) {
+        top: 9px;
+        left: 9px;
+      }
+
+      .dice-history .dice2 div:nth-of-type(1) {
+        top: 9px;
+        left: 3.5px;
+      }
+
+      .dice-history .dice2 div:nth-of-type(2) {
+        top: 9px;
+        right: 3.5px;
+      }
+
+      .dice-history .dice3 div:nth-of-type(1) {
+        top: 3.5px;
+        left: 3.5px;
+      }
+
+      .dice-history .dice3 div:nth-of-type(2) {
+        top: 9px;
+        left: 9px;
+      }
+
+      .dice-history .dice3 div:nth-of-type(3) {
+        bottom: 3.5px;
+        right: 3.5px;
+      }
+
+      .dice-history .dice4 div:nth-of-type(1) {
+        top: 3.5px;
+        left: 3.5px;
+      }
+
+      .dice-history .dice4 div:nth-of-type(2) {
+        top: 3.5px;
+        right: 3.5px;
+      }
+
+      .dice-history .dice4 div:nth-of-type(3) {
+        bottom: 3.5px;
+        left: 3.5px;
+      }
+
+      .dice-history .dice4 div:nth-of-type(4) {
+        bottom: 3.5px;
+        right: 3.5px;
+      }
+
+      .dice-history .dice5 div:nth-of-type(1) {
+        top: 3.5px;
+        left: 3.5px;
+      }
+
+      .dice-history .dice5 div:nth-of-type(2) {
+        top: 3.5px;
+        right: 3.5px;
+      }
+
+      .dice-history .dice5 div:nth-of-type(3) {
+        top: 9px;
+        left: 9px;
+      }
+
+      .dice-history .dice5 div:nth-of-type(4) {
+        bottom: 3.5px;
+        left: 3.5px;
+      }
+
+      .dice-history .dice5 div:nth-of-type(5) {
+        bottom: 3.5px;
+        right: 3.5px;
+      }
+
+      .dice-history .dice6 div:nth-of-type(1) {
+        top: 3px;
+        left: 3.5px;
+      }
+
+      .dice-history .dice6 div:nth-of-type(2) {
+        top: 3px;
+        right: 3.5px;
+      }
+
+      .dice-history .dice6 div:nth-of-type(3) {
+        top: 9.5px;
+        left: 3.5px;
+      }
+
+      .dice-history .dice6 div:nth-of-type(4) {
+        top: 9.5px;
+        right: 3.5px;
+      }
+
+      .dice-history .dice6 div:nth-of-type(5) {
+        bottom: 3px;
+        left: 3.5px;
+      }
+
+      .dice-history .dice6 div:nth-of-type(6) {
+        bottom: 3px;
+        right: 3.5px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Dice Roll Simulator</h1>
+    <div class="dice-container">
+      <div class="dice-main">
+        <div id="dice">
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+      </div>
+    </div>
+    <button>Dice</button>
+    <div class="history">
+      <h2>History:</h2>
+    </div>
+
+    <script>
+      const mainDice = document.querySelector(".dice-main #dice");
+      const btnDice = document.querySelector("button");
+      const history = document.querySelector(".history");
+
+      function firstLoad() {
+        const random = Math.floor(Math.random() * 6) + 1;
+        mainDice.setAttribute("class", `dice${random}`);
+      }
+
+      function createResult(current) {
+        const resultHistory = document.createElement("div");
+        const para = document.createElement("p");
+        const diceHistory = document.createElement("div");
+        const dice = document.createElement("div");
+
+        para.textContent = `You roll is: ${current}`;
+
+        resultHistory.setAttribute("class", "result-history");
+        para.setAttribute("class", "describe");
+        diceHistory.setAttribute("class", "dice-history");
+        dice.setAttribute("class", `dice${current}`);
+
+        for (let i = 0; i < current; i++) {
+          const drawDice = document.createElement("div");
+          dice.appendChild(drawDice);
+        }
+
+        resultHistory.appendChild(para);
+        resultHistory.appendChild(diceHistory);
+        diceHistory.appendChild(dice);
+
+        history.appendChild(resultHistory);
+      }
+
+      function playDice() {
+        const random = Math.floor(Math.random() * 6) + 1;
+        mainDice.setAttribute("class", `dice${random}`);
+        createResult(random);
+      }
+
+      btnDice.addEventListener("click", playDice);
+
+      firstLoad();
+    </script>
+  </body>
+</html>
